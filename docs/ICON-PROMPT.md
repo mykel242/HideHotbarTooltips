@@ -1,8 +1,9 @@
 # Icon generation prompt
 
-Generate at **1024×1024**, then downscale to 64×64 and convert per
-[ICON.md](ICON.md). Generating small directly produces mush; generating large
-and downscaling is what keeps the silhouette crisp.
+Generate at **1024×1024**, then downscale to 64×64 per [ICON.md](ICON.md).
+Generating small directly produces mush; generating large and downscaling is
+what keeps the silhouette crisp. Edge sizes must be a power of two or the
+client renders a solid green square.
 
 The single hardest constraint is that this icon is looked at as a ~24px row
 entry in the in-game AddOns list. **Silhouette legibility beats detail.**
