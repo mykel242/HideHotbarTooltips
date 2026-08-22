@@ -5,7 +5,7 @@
 ## Version: 1.1.0
 ## X-License: MIT
 ## X-Website: https://github.com/mykel242/HideHotbarTooltips
-## IconTexture: Interface\AddOns\HideHotbarTooltips\Media\icon
+## IconTexture: Interface\AddOns\HideHotbarTooltips\Media\icon.png
 ## Category-enUS: Action Bars
 ## SavedVariables: HideHotbarTooltipsDB
 

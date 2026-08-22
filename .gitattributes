@@ -10,10 +10,13 @@
 .luacheckrc    export-ignore
 .github/       export-ignore
 
-# Docs — committed, never built
+# Docs and art sources — committed, never built. The 1024px icon master is
+# kept for regeneration; players only need the 64px file it produces.
 docs/          export-ignore
+art/           export-ignore
 CHANGELOG.md   export-ignore
 
-# Binary assets -- ship in the zip, never line-ending rewritten.
+# Binary assets -- never line-ending rewritten.
+*.png binary
 *.tga binary
 *.blp binary

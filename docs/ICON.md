@@ -5,9 +5,18 @@ in the in-game AddOns list.
 
 ## What ships today
 
-`Media/icon.tga` is a **placeholder** — a flat crossed-out tooltip box drawn
-programmatically, not final art. Replace it with the generated icon; the
-prompt used to produce that art is in [ICON-PROMPT.md](ICON-PROMPT.md).
+`Media/icon.png` — 64x64 RGBA, downscaled from `art/HHTT-ICON.png`.
+
+The 1024x1024 master stays in `art/`, which is `export-ignore`d: it is worth
+keeping for regeneration and recrops, but there is no reason to put 1.3 MB
+into every player's download. The prompt that produced it is in
+[ICON-PROMPT.md](ICON-PROMPT.md).
+
+Regenerate the shipped file from the master with:
+
+```sh
+ffmpeg -i art/HHTT-ICON.png -vf "scale=64:64:flags=lanczos" Media/icon.png
+```
 
 ## What the client accepts
 

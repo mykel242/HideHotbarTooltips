@@ -14,7 +14,9 @@ All notable changes to this addon are documented here.
   reporting it. `/hht help` (or `/hht ?`) lists everything.
 - `/hidehotbartooltips` as a long-form alias for `/hht`.
 - `## IconTexture:` and `## Category-enUS: Action Bars`, so the addon shows an
-  icon and files under Action Bars in the in-game AddOns list.
+  icon and files under Action Bars in the in-game AddOns list. The icon is a
+  64x64 PNG; the 1024x1024 master it is cut from lives in `art/` and is left
+  out of the packaged zip.
 - Localization scaffolding in `Locales.lua`. English is the source of truth
   and the fallback, so translations can be added a key at a time.
 - A `Lint` workflow that parses every Lua file with 5.1 — the version the

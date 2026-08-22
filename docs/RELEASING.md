@@ -58,9 +58,9 @@ single `HideHotbarTooltips/` folder that drops straight into
 `Interface/AddOns/`.
 
 Currently shipped: `HideHotbarTooltips.lua`, `Locales.lua`,
-`HideHotbarTooltips.toc`, `Media/icon.tga`, `README.md`, `LICENSE`.
+`HideHotbarTooltips.toc`, `Media/icon.png`, `README.md`, `LICENSE`.
 
-Excluded: `.github/`, `docs/`, `CHANGELOG.md`, `.gitignore`,
+Excluded: `.github/`, `docs/`, `art/`, `CHANGELOG.md`, `.gitignore`,
 `.gitattributes`, `.luacheckrc`.
 
 **To add a doc or dev file that should be committed but not shipped, add it
