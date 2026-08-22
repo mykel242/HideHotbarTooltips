@@ -1,8 +1,8 @@
-## Interface: 120007
+## Interface: 120100
 ## Title: Hide Hotbar Tooltips
 ## Notes: Suppresses tooltips on action bar buttons only. Bag, character, spellbook, and quest tooltips are left untouched.
 ## Author: Mykel
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-License: MIT
 ## SavedVariables: HideHotbarTooltipsDB
 

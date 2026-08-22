@@ -1,5 +1,14 @@
-# Keep repo scaffolding out of `git archive` output, so the release zip
-# contains only what belongs in Interface/AddOns/HideHotbarTooltips/.
+# Anything marked export-ignore is committed to the repo but left out of
+# `git archive`, which is what the release workflow builds the zip from.
+# Add new docs/tooling here so they can be committed without shipping to
+# players. README.md and LICENSE are deliberately NOT ignored — they are
+# conventional to ship inside an addon folder.
+
+# Repo scaffolding
 .gitattributes export-ignore
 .gitignore     export-ignore
 .github/       export-ignore
+
+# Docs — committed, never built
+docs/          export-ignore
+CHANGELOG.md   export-ignore

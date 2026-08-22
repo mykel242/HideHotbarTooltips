@@ -39,7 +39,7 @@ temporarily.
 
 ## Compatibility
 
-Built against Interface `120007` (retail).
+Built against Interface `120100` (retail, patch 12.1).
 
 ## License
 
