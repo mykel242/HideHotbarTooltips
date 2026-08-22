@@ -1,0 +1,5 @@
+# Keep repo scaffolding out of `git archive` output, so the release zip
+# contains only what belongs in Interface/AddOns/HideHotbarTooltips/.
+.gitattributes export-ignore
+.gitignore     export-ignore
+.github/       export-ignore

@@ -1,0 +1,64 @@
+name: Release
+
+# Tagging is the trigger: push a v* tag and this packages the addon and
+# publishes it. The TOC version must match the tag or the run fails, so the
+# two can't silently drift apart.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check TOC version matches tag
+        run: |
+          set -euo pipefail
+          tag_version="${GITHUB_REF_NAME#v}"
+          toc_version="$(sed -n 's/^## Version:[[:space:]]*//p' HideHotbarTooltips.toc | tr -d '\r')"
+
+          if [ -z "$toc_version" ]; then
+            echo "::error file=HideHotbarTooltips.toc::No '## Version:' line found"
+            exit 1
+          fi
+
+          if [ "$tag_version" != "$toc_version" ]; then
+            echo "::error file=HideHotbarTooltips.toc::Tag ${GITHUB_REF_NAME} does not match TOC version ${toc_version} — bump '## Version:' to ${tag_version}, or retag"
+            exit 1
+          fi
+
+          echo "TOC version ${toc_version} matches tag ${GITHUB_REF_NAME}"
+
+      - name: Package addon
+        run: |
+          set -euo pipefail
+          # export-ignore rules in .gitattributes drop repo scaffolding; the
+          # prefix gives the folder WoW expects when the zip is extracted
+          # straight into Interface/AddOns/.
+          git archive --format=zip \
+            --prefix=HideHotbarTooltips/ \
+            -o "HideHotbarTooltips-${GITHUB_REF_NAME}.zip" \
+            "${GITHUB_REF_NAME}"
+          unzip -l "HideHotbarTooltips-${GITHUB_REF_NAME}.zip"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="HideHotbarTooltips-${GITHUB_REF_NAME}.zip"
+          # Attach to a release that was drafted by hand if there is one,
+          # otherwise create it.
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$asset" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "$asset" \
+              --title "${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
