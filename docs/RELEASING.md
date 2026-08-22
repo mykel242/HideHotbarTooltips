@@ -45,8 +45,8 @@ minus anything marked `export-ignore` in `.gitattributes`. It unpacks to a
 single `HideHotbarTooltips/` folder that drops straight into
 `Interface/AddOns/`.
 
-Currently shipped: `HideHotbarTooltips.lua`, `HideHotbarTooltips.toc`,
-`README.md`, `LICENSE`.
+Currently shipped: `HideHotbarTooltips.lua`, `Locales.lua`,
+`HideHotbarTooltips.toc`, `Media/icon.tga`, `README.md`, `LICENSE`.
 
 Excluded: `.github/`, `docs/`, `CHANGELOG.md`, `.gitignore`,
 `.gitattributes`.

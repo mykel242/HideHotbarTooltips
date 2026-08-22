@@ -12,3 +12,7 @@
 # Docs — committed, never built
 docs/          export-ignore
 CHANGELOG.md   export-ignore
+
+# Binary assets -- ship in the zip, never line-ending rewritten.
+*.tga binary
+*.blp binary

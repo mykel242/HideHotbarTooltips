@@ -2,9 +2,18 @@
 ## Title: Hide Hotbar Tooltips
 ## Notes: Suppresses tooltips on action bar buttons only. Bag, character, spellbook, and quest tooltips are left untouched.
 ## Author: Mykel
-## Version: 1.0.2
+## Version: 1.1.0
 ## X-License: MIT
 ## X-Website: https://github.com/mykel242/HideHotbarTooltips
+## IconTexture: Interface\AddOns\HideHotbarTooltips\Media\icon
+## Category-enUS: Action Bars
 ## SavedVariables: HideHotbarTooltipsDB
 
+# Localised metadata goes here: one suffixed line per key per locale, e.g.
+# ## Title-deDE:, ## Notes-deDE:, ## Category-deDE:. A locale with no line of
+# its own falls back to the unsuffixed values above. Category strings must
+# match what the client uses for that locale to group with Blizzard's own
+# entries; an unrecognised string just gets its own heading in the list.
+
+Locales.lua
 HideHotbarTooltips.lua
