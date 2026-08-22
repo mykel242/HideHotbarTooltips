@@ -21,6 +21,18 @@ and upload a zip by hand.
 The workflow then validates, packages, and publishes the release with the
 zip attached.
 
+## The lint gate
+
+Before anything is packaged, the release run calls
+`.github/workflows/lint.yml` — the same job that runs on every push. It
+parses every `.lua` file with Lua 5.1, the version the client actually runs,
+and then runs `luacheck` against `.luacheckrc`.
+
+That config lists the Blizzard API this addon is allowed to call, so a
+typoed client function is reported as an undefined variable rather than
+shipping and failing silently in game. **Adding a new client API call means
+adding it to `read_globals` in `.luacheckrc`.**
+
 ## The version gate
 
 The tag and the TOC must agree, or the run fails before anything is
@@ -49,7 +61,7 @@ Currently shipped: `HideHotbarTooltips.lua`, `Locales.lua`,
 `HideHotbarTooltips.toc`, `Media/icon.tga`, `README.md`, `LICENSE`.
 
 Excluded: `.github/`, `docs/`, `CHANGELOG.md`, `.gitignore`,
-`.gitattributes`.
+`.gitattributes`, `.luacheckrc`.
 
 **To add a doc or dev file that should be committed but not shipped, add it
 to the export-ignore list in `.gitattributes`.** Nothing else needs to

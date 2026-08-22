@@ -17,6 +17,10 @@ All notable changes to this addon are documented here.
   icon and files under Action Bars in the in-game AddOns list.
 - Localization scaffolding in `Locales.lua`. English is the source of truth
   and the fallback, so translations can be added a key at a time.
+- A `Lint` workflow that parses every Lua file with 5.1 — the version the
+  client runs — and runs `luacheck` against a `.luacheckrc` declaring the
+  Blizzard API the addon is allowed to call. Releases now depend on it, so a
+  tag cannot publish code that would fail to load.
 
 ### Changed
 

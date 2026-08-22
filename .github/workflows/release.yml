@@ -12,7 +12,13 @@ permissions:
   contents: write
 
 jobs:
+  # Same checks that run on every push. Gating the release on them means a
+  # tag cannot ship Lua the client would refuse to load.
+  lint:
+    uses: ./.github/workflows/lint.yml
+
   release:
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

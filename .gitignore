@@ -6,3 +6,6 @@ __MACOSX/
 # WoW / packaging
 *.bak
 *.zip
+
+# Local Lua toolchain installed by leafo/gh-actions-lua
+.lua/

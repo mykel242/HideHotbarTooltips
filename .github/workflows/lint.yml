@@ -1,0 +1,40 @@
+name: Lint
+
+# Runs on every push and pull request, and is also called by release.yml so a
+# tag can never publish code that would not load.
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_call:
+
+jobs:
+  lua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # WoW runs Lua 5.1. luacheck parses a superset of 5.1 through 5.4, so
+      # this is the step that actually rejects syntax the client would choke
+      # on -- goto, integer division, bitwise operators and friends.
+      - uses: leafo/gh-actions-lua@v13
+        with:
+          luaVersion: "5.1.5"
+
+      - name: Parse against Lua 5.1
+        run: |
+          set -euo pipefail
+          # loadfile compiles without running, which is what we want: the
+          # addon's globals only exist inside the client.
+          for f in $(git ls-files '*.lua'); do
+            echo "parsing $f"
+            lua -e "assert(loadfile('$f'))"
+          done
+
+      # Reads .luacheckrc, which declares the client API the addon may call.
+      # An accessing-undefined-variable warning there means a typoed Blizzard
+      # function name -- the failure mode that otherwise only shows up as a
+      # silent no-op in game.
+      - name: Luacheck
+        uses: lunarmodules/luacheck@v1

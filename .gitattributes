@@ -7,6 +7,7 @@
 # Repo scaffolding
 .gitattributes export-ignore
 .gitignore     export-ignore
+.luacheckrc    export-ignore
 .github/       export-ignore
 
 # Docs — committed, never built
