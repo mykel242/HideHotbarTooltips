@@ -2,6 +2,30 @@
 
 All notable changes to this addon are documented here.
 
+## [2.0.0] - 2026-08-22
+
+### Changed
+
+- **Renamed from HideHotbarTooltips to HideBarTooltips.** "Hotbar" is not
+  the vocabulary the game uses — WoW says action bars — and the addon has
+  covered the pet and stance bars since 1.2.0, so the old name was both
+  off-idiom and too narrow.
+- The slash command is now `/hbt`. `/hht` still works as an alias.
+- The addon folder, the TOC filename and the saved-variables table all
+  changed with the name.
+
+### Upgrading from 1.x
+
+Two manual steps, both one-time:
+
+1. **Delete the old `HideHotbarTooltips` folder** from `Interface/AddOns`.
+   Leaving it installs the addon twice — both copies hook the tooltip and
+   both add a compartment entry.
+2. **Settings reset to defaults.** The client loads saved variables from a
+   file named after the addon, so a renamed addon cannot read the old one.
+   With three settings and a fresh install, reconfiguring takes a moment;
+   the alternative was carrying the wrong name forever.
+
 ## [1.2.0] - 2026-08-22
 
 ### Added
@@ -82,8 +106,9 @@ All notable changes to this addon are documented here.
 - `/hht` toggles hotbar tooltips on and off; the choice is saved per account
   in `HideHotbarTooltipsDB` and persists across sessions.
 
-[1.2.0]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.2.0
-[1.1.0]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.1.0
-[1.0.2]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.0.2
-[1.0.1]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.0.1
-[1.0.0]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.0.0
+[2.0.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v2.0.0
+[1.2.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.2.0
+[1.1.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.1.0
+[1.0.2]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.0.2
+[1.0.1]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.0.1
+[1.0.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.0.0

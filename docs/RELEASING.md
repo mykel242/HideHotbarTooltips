@@ -15,7 +15,7 @@ scripts/deploy-local.sh
 ```
 
 That installs into
-`/Applications/World of Warcraft/_retail_/Interface/AddOns/HideHotbarTooltips`
+`/Applications/World of Warcraft/_retail_/Interface/AddOns/HideBarTooltips`
 (override with `WOW_ADDONS_DIR`). It builds through `git archive`, so what
 lands in AddOns is the packaged zip — docs, CI config and art sources
 absent. A plain `cp -r` would deploy files players never receive, which is
@@ -38,7 +38,7 @@ The TOC is parsed once at launch, so a bumped version or a new icon will not
 appear on `/reload` and it is easy to conclude the change didn't work.
 
 SavedVariables are written on logout or `/reload`, not continuously — to
-inspect `WTF/Account/<ACCOUNT>/SavedVariables/HideHotbarTooltips.lua`, force
+inspect `WTF/Account/<ACCOUNT>/SavedVariables/HideBarTooltips.lua`, force
 one of those first.
 
 If the client flags the addon out of date, either `## Interface:` needs the
@@ -47,14 +47,14 @@ AddOns** in the character-select AddOns dialog to test anyway.
 
 ## Cutting a release
 
-1. Bump `## Version:` in `HideHotbarTooltips.toc` to the new version
+1. Bump `## Version:` in `HideBarTooltips.toc` to the new version
    (no leading `v`).
 2. Add a `CHANGELOG.md` entry.
 3. Commit both.
 4. Tag and push:
 
    ```sh
-   git tag -a v1.0.1 -m "HideHotbarTooltips v1.0.1"
+   git tag -a v1.0.1 -m "HideBarTooltips v1.0.1"
    git push origin main
    git push origin v1.0.1
    ```
@@ -101,11 +101,11 @@ never carries the suffix.
 
 The zip is produced by `git archive`, so it contains committed files only,
 minus anything marked `export-ignore` in `.gitattributes`. It unpacks to a
-single `HideHotbarTooltips/` folder that drops straight into
+single `HideBarTooltips/` folder that drops straight into
 `Interface/AddOns/`.
 
-Currently shipped: `HideHotbarTooltips.lua`, `Locales.lua`, `Options.lua`,
-`HideHotbarTooltips.toc`, `Media/icon.png`, `README.md`, `LICENSE`.
+Currently shipped: `HideBarTooltips.lua`, `Locales.lua`, `Options.lua`,
+`HideBarTooltips.toc`, `Media/icon.png`, `README.md`, `LICENSE`.
 
 Excluded: `.github/`, `docs/`, `art/`, `scripts/`, `tests/`,
 `CHANGELOG.md`, `.gitignore`, `.gitattributes`, `.luacheckrc`.
@@ -115,7 +115,7 @@ to the export-ignore list in `.gitattributes`.** Nothing else needs to
 change. Verify locally before tagging:
 
 ```sh
-git archive --format=zip --prefix=HideHotbarTooltips/ -o /tmp/check.zip HEAD
+git archive --format=zip --prefix=HideBarTooltips/ -o /tmp/check.zip HEAD
 unzip -l /tmp/check.zip
 ```
 

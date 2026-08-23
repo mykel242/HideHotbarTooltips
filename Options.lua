@@ -1,4 +1,4 @@
--- HideHotbarTooltips -- settings panel and addon compartment
+-- HideBarTooltips -- settings panel and addon compartment
 --
 -- Uses the Settings API added in 10.0: a vertical layout category, which
 -- Blizzard lays out for us, so the panel looks like the rest of the game's
@@ -132,7 +132,7 @@ local function anchorFrame(...)
     return UIParent
 end
 
-function HideHotbarTooltips_OnAddonCompartmentClick(...)
+function HideBarTooltips_OnAddonCompartmentClick(...)
     if buttonName(select(2, ...)) == "RightButton" then
         ns.OpenOptions()
     else
@@ -140,7 +140,7 @@ function HideHotbarTooltips_OnAddonCompartmentClick(...)
     end
 end
 
-function HideHotbarTooltips_OnAddonCompartmentEnter(...)
+function HideBarTooltips_OnAddonCompartmentEnter(...)
     GameTooltip:SetOwner(anchorFrame(select(2, ...)), "ANCHOR_LEFT")
     GameTooltip:AddLine(L.PREFIX)
     GameTooltip:AddLine(ns.Describe(), 1, 1, 1, true)
@@ -150,6 +150,6 @@ function HideHotbarTooltips_OnAddonCompartmentEnter(...)
     GameTooltip:Show()
 end
 
-function HideHotbarTooltips_OnAddonCompartmentLeave()
+function HideBarTooltips_OnAddonCompartmentLeave()
     GameTooltip:Hide()
 end

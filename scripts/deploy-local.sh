@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-ADDON=HideHotbarTooltips
+ADDON=HideBarTooltips
 DEST="${WOW_ADDONS_DIR:-/Applications/World of Warcraft/_retail_/Interface/AddOns}"
 REF="${1:-HEAD}"
 

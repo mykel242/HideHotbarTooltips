@@ -1,4 +1,4 @@
--- HideHotbarTooltips -- localisation
+-- HideBarTooltips -- localisation
 --
 -- enUS below is the source of truth: every key the addon uses is defined
 -- here. Translations are layered on top of it, and anything a translation
@@ -11,17 +11,17 @@ local _, ns = ...
 local enUS = {
     -- Chat prefix and the name shown in the settings list. Coloured by the
     -- addon, so no escape codes here.
-    PREFIX = "Hide Hotbar Tooltips",
+    PREFIX = "Hide Bar Tooltips",
 
     -- Bar names, used in status output and built into the option labels.
     BAR_ACTION = "action bars",
     BAR_PET    = "pet bar",
     BAR_STANCE = "stance bar",
 
-    -- Reported by /hht status and echoed when the mode changes.
-    STATUS_ON   = "hotbar tooltips are |cffff5555hidden|r.",
-    STATUS_OFF  = "hotbar tooltips are |cff55ff55shown|r.",
-    STATUS_AUTO = "hotbar tooltips are hidden |cffffd100in combat only|r -- %s.",
+    -- Reported by /hbt status and echoed when the mode changes.
+    STATUS_ON   = "bar tooltips are |cffff5555hidden|r.",
+    STATUS_OFF  = "bar tooltips are |cff55ff55shown|r.",
+    STATUS_AUTO = "bar tooltips are hidden |cffffd100in combat only|r -- %s.",
 
     -- Substituted into STATUS_AUTO's %s to say which half of auto mode is
     -- in effect at the moment the status is asked for.
@@ -33,12 +33,12 @@ local enUS = {
     STATUS_BARS      = "covering %s.",
     STATUS_BARS_NONE = "|cffff5555no bars are selected|r, so nothing is hidden.",
 
-    -- /hht help, and the response to an argument we don't recognise.
+    -- /hbt help, and the response to an argument we don't recognise.
     USAGE_HEADER = "usage:",
     USAGE_TOGGLE = "toggle between hidden and shown",
-    USAGE_ON     = "always hide hotbar tooltips",
-    USAGE_OFF    = "always show hotbar tooltips",
-    USAGE_AUTO   = "hide hotbar tooltips only while in combat",
+    USAGE_ON     = "always hide bar tooltips",
+    USAGE_OFF    = "always show bar tooltips",
+    USAGE_AUTO   = "hide bar tooltips only while in combat",
     USAGE_STATUS = "report the current setting",
     USAGE_CONFIG = "open the settings panel",
     USAGE_HELP   = "show this list",
@@ -47,14 +47,14 @@ local enUS = {
     -- Settings panel. Names are the control labels; TIP strings are the
     -- mouseover tooltips beneath them.
     OPT_MODE_NAME = "Hide tooltips",
-    OPT_MODE_TIP  = "When hotbar tooltips should be suppressed.",
+    OPT_MODE_TIP  = "When bar tooltips should be suppressed.",
     OPT_MODE_ON       = "Always",
-    OPT_MODE_ON_TIP   = "Hotbar tooltips never appear.",
+    OPT_MODE_ON_TIP   = "Bar tooltips never appear.",
     OPT_MODE_AUTO     = "In combat only",
     OPT_MODE_AUTO_TIP = "Tooltips are available while you read your bars out of "
         .. "combat, and out of the way once a fight starts.",
     OPT_MODE_OFF      = "Never",
-    OPT_MODE_OFF_TIP  = "Hotbar tooltips behave normally. The addon stays loaded.",
+    OPT_MODE_OFF_TIP  = "Bar tooltips behave normally. The addon stays loaded.",
 
     OPT_ACTION_NAME = "Action bars",
     OPT_ACTION_TIP  = "The main action bars, including bars supplied by "

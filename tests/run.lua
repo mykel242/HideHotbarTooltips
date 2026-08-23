@@ -1,4 +1,4 @@
--- Behaviour tests for HideHotbarTooltips.
+-- Behaviour tests for HideBarTooltips.
 --
 -- The addon's logic is a small state machine -- when to hide, which bars,
 -- what a combat transition does to a tooltip already on screen -- and none
@@ -140,7 +140,7 @@ local function newClient(savedVariables, withSettings)
         }
     end
 
-    env.HideHotbarTooltipsDB = savedVariables
+    env.HideBarTooltipsDB = savedVariables
 
     -- Load the real source, in TOC order, sharing one addon namespace.
     --
@@ -160,14 +160,14 @@ local function newClient(savedVariables, withSettings)
 
     local ns = {}
     setmetatable(env, { __index = _G })
-    for _, file in ipairs({ "Locales.lua", "HideHotbarTooltips.lua", "Options.lua" }) do
-        loadInto(file)("HideHotbarTooltips", ns)
+    for _, file in ipairs({ "Locales.lua", "HideBarTooltips.lua", "Options.lua" }) do
+        loadInto(file)("HideBarTooltips", ns)
     end
 
     client.env, client.ns = env, ns
     client.fire = function(event, arg) client.frame.onEvent(client.frame, event, arg) end
-    client.load = function() client.fire("ADDON_LOADED", "HideHotbarTooltips") end
-    client.slash = function(msg) env.SlashCmdList["HIDEHOTBARTOOLTIPS"](msg) end
+    client.load = function() client.fire("ADDON_LOADED", "HideBarTooltips") end
+    client.slash = function(msg) env.SlashCmdList["HIDEBARTOOLTIPS"](msg) end
     client.hover = function(bar, id)
         local method = ({ action = "SetAction", pet = "SetPetAction", stance = "SetShapeshift" })[bar]
         tooltip:SetOwner(client.button(id))
@@ -197,7 +197,7 @@ end)
 
 scenario("1.0.x boolean migrates", { enabled = false }, false, function(c)
     eq(c.ns.GetMode(), "off", "enabled=false becomes off")
-    eq(c.env.HideHotbarTooltipsDB.enabled, nil, "old key cleared")
+    eq(c.env.HideBarTooltipsDB.enabled, nil, "old key cleared")
     c.hover("action", 1)
     eq(c.tooltip:IsShown(), true, "tooltip left alone")
 end)
@@ -256,18 +256,18 @@ scenario("per-bar coverage is independent", nil, false, function(c)
     eq(c.tooltip:IsShown(), true, "pet bar opted out")
     c.hover("action", 1)
     eq(c.tooltip:IsShown(), false, "action bars still covered")
-    eq(c.env.HideHotbarTooltipsDB.bars.pet, false, "persisted")
+    eq(c.env.HideBarTooltipsDB.bars.pet, false, "persisted")
 end)
 
 scenario("slash commands", nil, false, function(c)
     c.slash("off")
-    eq(c.ns.GetMode(), "off", "/hht off")
+    eq(c.ns.GetMode(), "off", "/hbt off")
     c.slash("")
-    eq(c.ns.GetMode(), "on", "bare /hht toggles back on")
+    eq(c.ns.GetMode(), "on", "bare /hbt toggles back on")
     c.slash("")
     eq(c.ns.GetMode(), "off", "and off again")
     c.slash("auto")
-    eq(c.ns.GetMode(), "auto", "/hht auto")
+    eq(c.ns.GetMode(), "auto", "/hbt auto")
     c.slash("  AUTO  ")
     eq(c.ns.GetMode(), "auto", "trimmed and lowercased")
     local before = #c.printed
@@ -277,7 +277,7 @@ scenario("slash commands", nil, false, function(c)
     check(c.printed[#c.printed]:find("combat"), "status describes auto mode")
 end)
 
-scenario("bare /hht leaves auto mode", { mode = "auto" }, false, function(c)
+scenario("bare /hbt leaves auto mode", { mode = "auto" }, false, function(c)
     c.slash("")
     eq(c.ns.GetMode(), "off", "auto toggles to off, not back to auto")
 end)
@@ -290,7 +290,7 @@ scenario("degrades without the Settings API", nil, false, function(c)
 end)
 
 scenario("settings panel binds to saved variables", nil, true, function(c)
-    local modeSetting = c.settings["HideHotbarTooltips_mode"]
+    local modeSetting = c.settings["HideBarTooltips_mode"]
     check(modeSetting ~= nil, "mode setting registered")
     eq(modeSetting:GetValue(), "on", "reads the saved value")
 
@@ -301,32 +301,32 @@ scenario("settings panel binds to saved variables", nil, true, function(c)
     -- Addon -> panel.
     c.slash("off")
     eq(modeSetting:GetValue(), "off", "slash command updates the dropdown")
-    eq(c.env.HideHotbarTooltipsDB.mode, "off", "and the saved variable")
+    eq(c.env.HideBarTooltipsDB.mode, "off", "and the saved variable")
 
-    local petSetting = c.settings["HideHotbarTooltips_bar_pet"]
+    local petSetting = c.settings["HideBarTooltips_bar_pet"]
     check(petSetting ~= nil, "pet checkbox registered")
     petSetting:SetValue(false)
     eq(c.ns.IsCovered("pet"), false, "unchecking stops covering the pet bar")
 
     c.slash("config")
-    eq(c.openedTo, 42, "/hht config opens the panel")
+    eq(c.openedTo, 42, "/hbt config opens the panel")
 end)
 
 scenario("compartment click cycles and opens", nil, true, function(c)
-    c.env.HideHotbarTooltips_OnAddonCompartmentClick("HideHotbarTooltips", "LeftButton")
+    c.env.HideBarTooltips_OnAddonCompartmentClick("HideBarTooltips", "LeftButton")
     eq(c.ns.GetMode(), "auto", "left-click on -> auto")
-    c.env.HideHotbarTooltips_OnAddonCompartmentClick("HideHotbarTooltips", "LeftButton")
+    c.env.HideBarTooltips_OnAddonCompartmentClick("HideBarTooltips", "LeftButton")
     eq(c.ns.GetMode(), "off", "auto -> off")
-    c.env.HideHotbarTooltips_OnAddonCompartmentClick("HideHotbarTooltips", "LeftButton")
+    c.env.HideBarTooltips_OnAddonCompartmentClick("HideBarTooltips", "LeftButton")
     eq(c.ns.GetMode(), "on", "off -> on")
 
     -- The newer argument shape: a table carrying the button name.
-    c.env.HideHotbarTooltips_OnAddonCompartmentClick("HideHotbarTooltips", { buttonName = "RightButton" })
+    c.env.HideBarTooltips_OnAddonCompartmentClick("HideBarTooltips", { buttonName = "RightButton" })
     eq(c.openedTo, 42, "right-click opens settings whichever shape the arg takes")
 
-    c.env.HideHotbarTooltips_OnAddonCompartmentEnter("HideHotbarTooltips", c.button(1))
+    c.env.HideBarTooltips_OnAddonCompartmentEnter("HideBarTooltips", c.button(1))
     eq(c.tooltip:IsShown(), true, "hover shows a tooltip")
-    c.env.HideHotbarTooltips_OnAddonCompartmentLeave()
+    c.env.HideBarTooltips_OnAddonCompartmentLeave()
     eq(c.tooltip:IsShown(), false, "leaving hides it")
 end)
 

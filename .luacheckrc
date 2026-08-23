@@ -21,15 +21,16 @@ not_globals = {
 -- registration are global by necessity -- that is the interface the client
 -- reads them through.
 globals = {
-    "HideHotbarTooltipsDB",
-    "SLASH_HIDEHOTBARTOOLTIPS1",
-    "SLASH_HIDEHOTBARTOOLTIPS2",
+    "HideBarTooltipsDB",
+    "SLASH_HIDEBARTOOLTIPS1",
+    "SLASH_HIDEBARTOOLTIPS2",
+    "SLASH_HIDEBARTOOLTIPS3",
     "SlashCmdList",
     -- Named by ## AddonCompartmentFunc* in the TOC, so the client looks them
     -- up as globals by those exact names. Renaming one means editing the TOC.
-    "HideHotbarTooltips_OnAddonCompartmentClick",
-    "HideHotbarTooltips_OnAddonCompartmentEnter",
-    "HideHotbarTooltips_OnAddonCompartmentLeave",
+    "HideBarTooltips_OnAddonCompartmentClick",
+    "HideBarTooltips_OnAddonCompartmentEnter",
+    "HideBarTooltips_OnAddonCompartmentLeave",
 }
 
 -- Client API. Keep this list to what is actually called: an unused entry here
@@ -55,7 +56,7 @@ files["*.lua"] = {
 -- file may only read, and deliberately reaches for _G and os.
 files["tests/*.lua"] = {
     std = "lua51 + busted",
-    globals = { "HideHotbarTooltips_OnAddonCompartmentClick" },
+    globals = { "HideBarTooltips_OnAddonCompartmentClick" },
     read_globals = { "_G", "os", "loadfile", "setmetatable" },
     not_globals = {},
 }

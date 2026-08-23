@@ -33,8 +33,8 @@ PNG has one quirk that catches people: **a PNG path must carry the explicit
 `.png` extension** in the TOC. TGA and BLP are resolved without one.
 
 ```
-## IconTexture: Interface\AddOns\HideHotbarTooltips\Media\icon        # .tga / .blp
-## IconTexture: Interface\AddOns\HideHotbarTooltips\Media\icon.png    # .png
+## IconTexture: Interface\AddOns\HideBarTooltips\Media\icon        # .tga / .blp
+## IconTexture: Interface\AddOns\HideBarTooltips\Media\icon.png    # .png
 ```
 
 Source: [TextureBase:SetTexture](https://warcraft.wiki.gg/wiki/API_TextureBase_SetTexture),

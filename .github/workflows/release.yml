@@ -32,15 +32,15 @@ jobs:
           # TOC never has, so compare on the base version and remember that
           # the tag was a prerelease.
           base_version="${tag_version%%-*}"
-          toc_version="$(sed -n 's/^## Version:[[:space:]]*//p' HideHotbarTooltips.toc | tr -d '\r')"
+          toc_version="$(sed -n 's/^## Version:[[:space:]]*//p' HideBarTooltips.toc | tr -d '\r')"
 
           if [ -z "$toc_version" ]; then
-            echo "::error file=HideHotbarTooltips.toc::No '## Version:' line found"
+            echo "::error file=HideBarTooltips.toc::No '## Version:' line found"
             exit 1
           fi
 
           if [ "$base_version" != "$toc_version" ]; then
-            echo "::error file=HideHotbarTooltips.toc::Tag ${GITHUB_REF_NAME} does not match TOC version ${toc_version} — bump '## Version:' to ${base_version}, or retag"
+            echo "::error file=HideBarTooltips.toc::Tag ${GITHUB_REF_NAME} does not match TOC version ${toc_version} — bump '## Version:' to ${base_version}, or retag"
             exit 1
           fi
 
@@ -59,10 +59,10 @@ jobs:
           # docs; the prefix gives the folder WoW expects when the zip is
           # extracted straight into Interface/AddOns/.
           git archive --format=zip \
-            --prefix=HideHotbarTooltips/ \
-            -o "HideHotbarTooltips-${GITHUB_REF_NAME}.zip" \
+            --prefix=HideBarTooltips/ \
+            -o "HideBarTooltips-${GITHUB_REF_NAME}.zip" \
             "${GITHUB_REF_NAME}"
-          unzip -l "HideHotbarTooltips-${GITHUB_REF_NAME}.zip"
+          unzip -l "HideBarTooltips-${GITHUB_REF_NAME}.zip"
 
       - name: Publish release
         env:
@@ -70,7 +70,7 @@ jobs:
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
           set -euo pipefail
-          asset="HideHotbarTooltips-${GITHUB_REF_NAME}.zip"
+          asset="HideBarTooltips-${GITHUB_REF_NAME}.zip"
           # Attach to a release that was drafted by hand if there is one,
           # otherwise create it.
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then

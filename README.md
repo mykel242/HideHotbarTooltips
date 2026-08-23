@@ -1,4 +1,4 @@
-# Hide Hotbar Tooltips
+# Hide Bar Tooltips
 
 A small World of Warcraft addon that suppresses the tooltips shown when you mouse
 over a hotbar button — and nothing else. Bag items, equipped gear, the
@@ -19,7 +19,7 @@ Each bar fills its mouseover tooltip through a distinct `GameTooltip` method:
 
 Bags use `SetBagItem`, gear uses `SetInventoryItem`, the spellbook uses
 `SetSpellBookItem`. Post-hooking only those three methods therefore targets
-hotbar tooltips exclusively — no filtering, no guessing, no collateral damage
+bar tooltips exclusively — no filtering, no guessing, no collateral damage
 elsewhere in the UI.
 
 The hooks are installed with `hooksecurefunc`, which cannot taint the secure code
@@ -27,7 +27,7 @@ path, so the addon is safe to use in and out of combat.
 
 ## Installation
 
-Copy the `HideHotbarTooltips` folder into:
+Copy the `HideBarTooltips` folder into:
 
 ```
 World of Warcraft/_retail_/Interface/AddOns/
@@ -35,38 +35,45 @@ World of Warcraft/_retail_/Interface/AddOns/
 
 Then restart the client, or run `/reload` if WoW is already running.
 
+> **Upgrading from HideHotbarTooltips (1.x)?** Delete the old
+> `HideHotbarTooltips` folder — leaving it installs the addon twice. Settings
+> do not carry over: the client loads saved variables from a file named after
+> the addon, so a renamed addon starts fresh. See the
+> [changelog](CHANGELOG.md) for the full note.
+
 ## Usage
 
-Hotbar tooltips are hidden as soon as the addon loads.
+Bar tooltips are hidden as soon as the addon loads.
 
 | Command | Effect |
 | --- | --- |
-| `/hht` | Toggle hotbar tooltips on or off |
-| `/hht on` | Always hide hotbar tooltips |
-| `/hht off` | Always show hotbar tooltips |
-| `/hht auto` | Hide hotbar tooltips only while in combat |
-| `/hht status` | Report the current setting |
-| `/hht config` | Open the settings panel |
-| `/hht help` | List these commands |
+| `/hbt` | Toggle bar tooltips on or off |
+| `/hbt on` | Always hide bar tooltips |
+| `/hbt off` | Always show bar tooltips |
+| `/hbt auto` | Hide bar tooltips only while in combat |
+| `/hbt status` | Report the current setting |
+| `/hbt config` | Open the settings panel |
+| `/hbt help` | List these commands |
 
-`/hidehotbartooltips` works anywhere `/hht` does.
+`/hidebartooltips` works anywhere `/hbt` does, and `/hht` is kept as an
+alias from the addon's former name.
 
 ### Settings panel
 
-**Options → AddOns → Hide Hotbar Tooltips**, or `/hht config`. It carries the
+**Options → AddOns → Hide Bar Tooltips**, or `/hbt config`. It carries the
 when (always / in combat only / never) and a checkbox per bar.
 
 The addon also appears in the **addon compartment** on the minimap:
 left-click cycles when tooltips are hidden, right-click opens the settings,
 and hovering reports the current state.
 
-The setting is saved per account in `HideHotbarTooltipsDB` and persists across
+The setting is saved per account in `HideBarTooltipsDB` and persists across
 sessions, so there is no need to disable the addon to get tooltips back
 temporarily.
 
 ### Auto mode
 
-`/hht auto` is the middle ground: tooltips are available while you are reading
+`/hbt auto` is the middle ground: tooltips are available while you are reading
 your bars out of combat, and out of the way once a fight starts. If combat
 begins while your cursor is already resting on a button, the tooltip is hidden
 immediately rather than lingering — and if combat ends while you are still

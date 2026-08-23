@@ -1,4 +1,4 @@
--- HideHotbarTooltips
+-- HideBarTooltips
 -- Hides the tooltips that appear when you mouse over a hotbar button, and
 -- nothing else. Bag items, equipped gear, spellbook, quest tracker, unit
 -- frames, etc. all keep their tooltips.
@@ -167,10 +167,10 @@ end
 -- reachable before ADDON_LOADED only in odd cases, but an indexing error is
 -- a rotten way to find that out.
 local function saved()
-    HideHotbarTooltipsDB = HideHotbarTooltipsDB or {}
-    HideHotbarTooltipsDB.bars = HideHotbarTooltipsDB.bars or {}
-    ns.db = HideHotbarTooltipsDB
-    return HideHotbarTooltipsDB
+    HideBarTooltipsDB = HideBarTooltipsDB or {}
+    HideBarTooltipsDB.bars = HideBarTooltipsDB.bars or {}
+    ns.db = HideBarTooltipsDB
+    return HideBarTooltipsDB
 end
 
 -- Applied by the settings panel and the slash command alike. `fromOptions`
@@ -208,13 +208,13 @@ end
 local function printUsage()
     print(PREFIX .. L.USAGE_HEADER)
     local rows = {
-        { "/hht",        L.USAGE_TOGGLE },
-        { "/hht on",     L.USAGE_ON },
-        { "/hht off",    L.USAGE_OFF },
-        { "/hht auto",   L.USAGE_AUTO },
-        { "/hht status", L.USAGE_STATUS },
-        { "/hht config", L.USAGE_CONFIG },
-        { "/hht help",   L.USAGE_HELP },
+        { "/hbt",        L.USAGE_TOGGLE },
+        { "/hbt on",     L.USAGE_ON },
+        { "/hbt off",    L.USAGE_OFF },
+        { "/hbt auto",   L.USAGE_AUTO },
+        { "/hbt status", L.USAGE_STATUS },
+        { "/hbt config", L.USAGE_CONFIG },
+        { "/hbt help",   L.USAGE_HELP },
     }
     for _, row in ipairs(rows) do
         print(("  |cffffd100%-12s|r %s"):format(row[1], row[2]))
@@ -225,8 +225,8 @@ end
 -- instead of being silently reset: 1.0.x stored a boolean `enabled`, and
 -- 1.1.x stored `mode` with no per-bar selection.
 local function loadSettings()
-    HideHotbarTooltipsDB = HideHotbarTooltipsDB or {}
-    local db = HideHotbarTooltipsDB
+    HideBarTooltipsDB = HideBarTooltipsDB or {}
+    local db = HideBarTooltipsDB
 
     if db.mode == nil then
         if db.enabled == nil then
@@ -284,11 +284,15 @@ loader:SetScript("OnEvent", function(_, event, name)
     end
 end)
 
--- /hht with no argument keeps the 1.0.x behaviour of flipping tooltips on and
+-- /hbt with no argument keeps the 1.0.x behaviour of flipping tooltips on and
 -- off, which also gives auto mode a one-word exit.
-SLASH_HIDEHOTBARTOOLTIPS1 = "/hht"
-SLASH_HIDEHOTBARTOOLTIPS2 = "/hidehotbartooltips"
-SlashCmdList["HIDEHOTBARTOOLTIPS"] = function(msg)
+SLASH_HIDEBARTOOLTIPS1 = "/hbt"
+SLASH_HIDEBARTOOLTIPS2 = "/hidebartooltips"
+-- Kept from the HideHotbarTooltips name this addon shipped under through
+-- 1.2.0, so the handful of people who already had muscle memory for it are
+-- not left typing at nothing.
+SLASH_HIDEBARTOOLTIPS3 = "/hht"
+SlashCmdList["HIDEBARTOOLTIPS"] = function(msg)
     local cmd = strtrim(msg or ""):lower()
 
     if cmd == "" then

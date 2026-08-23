@@ -32,7 +32,7 @@ Command words (`on`, `off`, `auto`, `status`, `config`, `help`) are
 deliberately **not** localized. They are typed input, and translating them would break every
 guide, macro and forum post that references them.
 
-## 2. Addon list metadata — `HideHotbarTooltips.toc`
+## 2. Addon list metadata — `HideBarTooltips.toc`
 
 `## Title:`, `## Notes:` and `## Category-enUS:` each take locale-suffixed
 variants that the client picks up automatically:
