@@ -10,6 +10,7 @@
 .luacheckrc    export-ignore
 .github/       export-ignore
 scripts/       export-ignore
+tests/         export-ignore
 
 # Docs and art sources — committed, never built. The 1024px icon master is
 # kept for regeneration; players only need the 64px file it produces.

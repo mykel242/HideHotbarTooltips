@@ -67,7 +67,13 @@ zip attached.
 Before anything is packaged, the release run calls
 `.github/workflows/lint.yml` — the same job that runs on every push. It
 parses every `.lua` file with Lua 5.1, the version the client actually runs,
-and then runs `luacheck` against `.luacheckrc`.
+runs `tests/run.lua`, and then runs `luacheck` against `.luacheckrc`.
+
+`tests/run.lua` stubs the client API and drives the real source files, so
+migrations, mode switching, per-bar coverage, combat transitions and the
+settings binding are all checked without a client. It proves the logic on
+top of the API, not that the stubs match the real API — loading it in the
+game is still what proves that.
 
 That config lists the Blizzard API this addon is allowed to call, so a
 typoed client function is reported as an undefined variable rather than
@@ -98,11 +104,11 @@ minus anything marked `export-ignore` in `.gitattributes`. It unpacks to a
 single `HideHotbarTooltips/` folder that drops straight into
 `Interface/AddOns/`.
 
-Currently shipped: `HideHotbarTooltips.lua`, `Locales.lua`,
+Currently shipped: `HideHotbarTooltips.lua`, `Locales.lua`, `Options.lua`,
 `HideHotbarTooltips.toc`, `Media/icon.png`, `README.md`, `LICENSE`.
 
-Excluded: `.github/`, `docs/`, `art/`, `scripts/`, `CHANGELOG.md`,
-`.gitignore`, `.gitattributes`, `.luacheckrc`.
+Excluded: `.github/`, `docs/`, `art/`, `scripts/`, `tests/`,
+`CHANGELOG.md`, `.gitignore`, `.gitattributes`, `.luacheckrc`.
 
 **To add a doc or dev file that should be committed but not shipped, add it
 to the export-ignore list in `.gitattributes`.** Nothing else needs to

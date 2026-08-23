@@ -1,18 +1,28 @@
 # Hide Hotbar Tooltips
 
-A small World of Warcraft addon that suppresses the tooltip shown when you mouse
-over an action bar button — and nothing else. Bag items, equipped gear, the
+A small World of Warcraft addon that suppresses the tooltips shown when you mouse
+over a hotbar button — and nothing else. Bag items, equipped gear, the
 spellbook, the quest tracker and unit frames all keep their tooltips.
+
+Covers the **action bars**, the **pet bar** and the **stance bar**, each of which
+can be turned on or off independently.
 
 ## Why it only touches the hotbars
 
-Action bar buttons fill their mouseover tooltip by calling
-`GameTooltip:SetAction(slot)`. Bags use `SetBagItem`, gear uses
-`SetInventoryItem`, the spellbook uses `SetSpellBookItem`, and so on. Post-hooking
-`SetAction` alone therefore targets hotbar tooltips exclusively, with no
-collateral damage elsewhere in the UI.
+Each bar fills its mouseover tooltip through a distinct `GameTooltip` method:
 
-The hook is installed with `hooksecurefunc`, which cannot taint the secure code
+| Bar | Method |
+| --- | --- |
+| Action bars | `SetAction` |
+| Pet bar | `SetPetAction` |
+| Stance bar | `SetShapeshift` |
+
+Bags use `SetBagItem`, gear uses `SetInventoryItem`, the spellbook uses
+`SetSpellBookItem`. Post-hooking only those three methods therefore targets
+hotbar tooltips exclusively — no filtering, no guessing, no collateral damage
+elsewhere in the UI.
+
+The hooks are installed with `hooksecurefunc`, which cannot taint the secure code
 path, so the addon is safe to use in and out of combat.
 
 ## Installation
@@ -36,9 +46,19 @@ Hotbar tooltips are hidden as soon as the addon loads.
 | `/hht off` | Always show hotbar tooltips |
 | `/hht auto` | Hide hotbar tooltips only while in combat |
 | `/hht status` | Report the current setting |
+| `/hht config` | Open the settings panel |
 | `/hht help` | List these commands |
 
 `/hidehotbartooltips` works anywhere `/hht` does.
+
+### Settings panel
+
+**Options → AddOns → Hide Hotbar Tooltips**, or `/hht config`. It carries the
+when (always / in combat only / never) and a checkbox per bar.
+
+The addon also appears in the **addon compartment** on the minimap:
+left-click cycles when tooltips are hidden, right-click opens the settings,
+and hovering reports the current state.
 
 The setting is saved per account in `HideHotbarTooltipsDB` and persists across
 sessions, so there is no need to disable the addon to get tooltips back
@@ -60,8 +80,17 @@ Works with third-party action bars — Bartender4, Dominos, ElvUI — because th
 drive real action slots through the same `GameTooltip:SetAction` call that
 Blizzard's bars use.
 
-Not covered: the pet bar, the stance bar, and spell flyouts, which populate
-their tooltips through different calls.
+Not covered: spell flyouts (mage portals, hunter aspects) and the zone ability
+button, which populate their tooltips through `SetSpellByID` — a call shared
+with much of the rest of the UI, so hooking it could not be limited to hotbars.
+
+## Development
+
+```sh
+lua tests/run.lua          # behaviour tests against a stubbed client
+luacheck .                 # lint, incl. typoed Blizzard API names
+scripts/deploy-local.sh    # install into the local client as a release would
+```
 
 ## Translating
 

@@ -1,13 +1,16 @@
 ## Interface: 120100
 ## Title: Hide Hotbar Tooltips
-## Notes: Suppresses tooltips on action bar buttons only. Bag, character, spellbook, and quest tooltips are left untouched.
+## Notes: Suppresses tooltips on action, pet and stance bar buttons only. Bag, character, spellbook, and quest tooltips are left untouched.
 ## Author: Mykel
-## Version: 1.1.0
+## Version: 1.2.0
 ## X-License: MIT
 ## X-Website: https://github.com/mykel242/HideHotbarTooltips
 ## IconTexture: Interface\AddOns\HideHotbarTooltips\Media\icon.png
-## Category-enUS: Action Bars
+## Category: Action Bars
 ## SavedVariables: HideHotbarTooltipsDB
+## AddonCompartmentFunc: HideHotbarTooltips_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: HideHotbarTooltips_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: HideHotbarTooltips_OnAddonCompartmentLeave
 
 # Localised metadata goes here: one suffixed line per key per locale, e.g.
 # ## Title-deDE:, ## Notes-deDE:, ## Category-deDE:. A locale with no line of
@@ -17,3 +20,4 @@
 
 Locales.lua
 HideHotbarTooltips.lua
+Options.lua

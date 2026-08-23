@@ -2,6 +2,34 @@
 
 All notable changes to this addon are documented here.
 
+## [1.2.0] - 2026-08-23
+
+### Added
+
+- Pet bar and stance bar coverage. Those bars fill their tooltips through
+  `SetPetAction` and `SetShapeshift` rather than `SetAction`, so they needed
+  hooks of their own.
+- A settings panel under **Options → AddOns → Hide Hotbar Tooltips**, built
+  on the 10.0 Settings API so it looks like the rest of the game's options.
+  It carries the mode and a checkbox per bar. `/hht config` opens it.
+- An addon compartment entry: left-click cycles the mode, right-click opens
+  the settings, hovering reports the current state.
+- Per-bar control — action, pet and stance can each be covered or left alone
+  independently, from the panel.
+- A behaviour test suite (`lua tests/run.lua`) covering migrations, mode
+  switching, per-bar coverage, combat transitions and the panel binding,
+  running against a stubbed client. Wired into CI.
+
+### Changed
+
+- Combat-transition handling no longer inspects the hovered button to work
+  out which bar it belongs to. The id now comes from the hook's own
+  arguments, which is both simpler and immune to what any given bar addon
+  stores on its frames.
+- Upgrading from 1.1.x enables the two new bars. That version could only ever
+  hide the action bars, and covering every hotbar is what installing this
+  addon asks for.
+
 ## [1.1.0] - 2026-08-22
 
 ### Added
@@ -54,6 +82,7 @@ All notable changes to this addon are documented here.
 - `/hht` toggles hotbar tooltips on and off; the choice is saved per account
   in `HideHotbarTooltipsDB` and persists across sessions.
 
+[1.2.0]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.2.0
 [1.1.0]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.1.0
 [1.0.2]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.0.2
 [1.0.1]: https://github.com/mykel242/HideHotbarTooltips/releases/tag/v1.0.1

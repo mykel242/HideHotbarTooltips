@@ -28,8 +28,8 @@ Two things must survive translation:
 - `|cffRRGGBB … |r` colour pairs, kept balanced.
 - `%s` placeholders, in the same order the English string uses them.
 
-Command words (`on`, `off`, `auto`, `status`, `help`) are deliberately **not**
-localized. They are typed input, and translating them would break every
+Command words (`on`, `off`, `auto`, `status`, `config`, `help`) are
+deliberately **not** localized. They are typed input, and translating them would break every
 guide, macro and forum post that references them.
 
 ## 2. Addon list metadata — `HideHotbarTooltips.toc`
@@ -42,6 +42,10 @@ variants that the client picks up automatically:
 ## Notes-deDE: …
 ## Category-deDE: Aktionsleisten
 ```
+
+The settings panel and the addon compartment tooltip draw from the same `L`
+table, so translating the `OPT_*` and `COMPARTMENT_*` keys localizes the UI
+along with the chat output.
 
 A locale with no line of its own falls back to the unsuffixed value. The
 category string has to match what the client uses for that locale to group

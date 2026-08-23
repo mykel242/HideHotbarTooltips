@@ -32,6 +32,12 @@ jobs:
             lua -e "assert(loadfile('$f'))"
           done
 
+      # Runs the state machine against a stubbed client: migrations, mode
+      # switching, per-bar coverage, combat transitions, the settings panel
+      # binding. Runs under 5.1 here, the same version the client uses.
+      - name: Behaviour tests
+        run: lua tests/run.lua
+
       # Reads .luacheckrc, which declares the client API the addon may call.
       # An accessing-undefined-variable warning there means a typoed Blizzard
       # function name -- the failure mode that otherwise only shows up as a

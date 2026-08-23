@@ -25,6 +25,11 @@ globals = {
     "SLASH_HIDEHOTBARTOOLTIPS1",
     "SLASH_HIDEHOTBARTOOLTIPS2",
     "SlashCmdList",
+    -- Named by ## AddonCompartmentFunc* in the TOC, so the client looks them
+    -- up as globals by those exact names. Renaming one means editing the TOC.
+    "HideHotbarTooltips_OnAddonCompartmentClick",
+    "HideHotbarTooltips_OnAddonCompartmentEnter",
+    "HideHotbarTooltips_OnAddonCompartmentLeave",
 }
 
 -- Client API. Keep this list to what is actually called: an unused entry here
@@ -34,6 +39,8 @@ read_globals = {
     "GameTooltip",
     "GameTooltip_SetDefaultAnchor",
     "GetLocale",
+    "Settings",
+    "UIParent",
     "UnitAffectingCombat",
     "hooksecurefunc",
     "strtrim",
@@ -42,4 +49,13 @@ read_globals = {
 -- Every file is loaded by the client with (addonName, addonTable) as varargs.
 files["*.lua"] = {
     max_line_length = 100,
+}
+
+-- The test harness fakes the client, so it defines the globals every other
+-- file may only read, and deliberately reaches for _G and os.
+files["tests/*.lua"] = {
+    std = "lua51 + busted",
+    globals = { "HideHotbarTooltips_OnAddonCompartmentClick" },
+    read_globals = { "_G", "os", "loadfile", "setmetatable" },
+    not_globals = {},
 }
