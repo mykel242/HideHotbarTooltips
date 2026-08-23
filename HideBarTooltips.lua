@@ -1,13 +1,13 @@
 -- HideBarTooltips
--- Hides the tooltips that appear when you mouse over a hotbar button, and
--- nothing else. Bag items, equipped gear, spellbook, quest tracker, unit
--- frames, etc. all keep their tooltips.
+-- Hides the tooltips that appear when you mouse over an action, pet or stance
+-- bar button, and nothing else. Bag items, equipped gear, spellbook, quest
+-- tracker, unit frames, etc. all keep their tooltips.
 --
 -- How it works: each bar populates its mouseover tooltip through a distinct
 -- GameTooltip method -- SetAction for the action bars, SetPetAction for the
 -- pet bar, SetShapeshift for the stance bar. Bags use SetBagItem, gear uses
 -- SetInventoryItem, the spellbook uses SetSpellBookItem. Hooking only the
--- three hotbar methods therefore targets hotbars exclusively, with no
+-- three bar methods therefore targets those bars exclusively, with no
 -- filtering and no collateral damage.
 
 local ADDON_NAME, ns = ...
@@ -47,7 +47,7 @@ local BARS = {
 ns.BARS = BARS
 
 -- Runtime state, kept as plain locals because shouldHide runs on every
--- hotbar mouseover. `mode` defaults to ON so tooltips are already suppressed
+-- bar mouseover. `mode` defaults to ON so tooltips are already suppressed
 -- in the window between this file running and SavedVariables arriving at
 -- ADDON_LOADED. `inCombat` is driven by the regen events below rather than
 -- polled, so the mouseover path and the combat-transition path can never

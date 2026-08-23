@@ -1,13 +1,14 @@
 # Hide Bar Tooltips
 
 A small World of Warcraft addon that suppresses the tooltips shown when you mouse
-over a hotbar button — and nothing else. Bag items, equipped gear, the
-spellbook, the quest tracker and unit frames all keep their tooltips.
+over an action, pet or stance bar button — and nothing else. Bag items,
+equipped gear, the spellbook, the quest tracker and unit frames all keep their
+tooltips.
 
-Covers the **action bars**, the **pet bar** and the **stance bar**, each of which
-can be turned on or off independently.
+Each of the three bars — **action**, **pet** and **stance** — can be turned on or
+off independently.
 
-## Why it only touches the hotbars
+## Why it only touches those bars
 
 Each bar fills its mouseover tooltip through a distinct `GameTooltip` method:
 
@@ -89,7 +90,7 @@ Blizzard's bars use.
 
 Not covered: spell flyouts (mage portals, hunter aspects) and the zone ability
 button, which populate their tooltips through `SetSpellByID` — a call shared
-with much of the rest of the UI, so hooking it could not be limited to hotbars.
+with much of the rest of the UI, so hooking it could not be limited to the bars.
 
 ## Development
 
