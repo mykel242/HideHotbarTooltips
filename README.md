@@ -87,10 +87,14 @@ with much of the rest of the UI, so hooking it could not be limited to hotbars.
 ## Development
 
 ```sh
-lua tests/run.lua          # behaviour tests against a stubbed client
+luajit tests/run.lua       # behaviour tests, on 5.1 like the client
 luacheck .                 # lint, incl. typoed Blizzard API names
 scripts/deploy-local.sh    # install into the local client as a release would
 ```
+
+Prefer `luajit` (or any 5.1) over a newer `lua` locally: CI runs the suite on
+5.1 because that is what the client runs, and the two versions disagree about
+enough to let a passing 5.4 run fail there.
 
 ## Translating
 

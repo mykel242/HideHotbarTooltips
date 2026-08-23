@@ -143,11 +143,25 @@ local function newClient(savedVariables, withSettings)
     env.HideHotbarTooltipsDB = savedVariables
 
     -- Load the real source, in TOC order, sharing one addon namespace.
+    --
+    -- Sandboxing a chunk differs by version and there is no overlap: 5.1
+    -- (what the client runs) has setfenv and ignores extra loadfile
+    -- arguments, while 5.2+ dropped setfenv in favour of loadfile's env
+    -- parameter. Getting this wrong is silent -- the chunk simply runs
+    -- against the real globals and every stub is ignored.
+    local function loadInto(file)
+        if setfenv then
+            local chunk = assert(loadfile(file))
+            setfenv(chunk, env)
+            return chunk
+        end
+        return assert(loadfile(file, "t", env))
+    end
+
     local ns = {}
     setmetatable(env, { __index = _G })
     for _, file in ipairs({ "Locales.lua", "HideHotbarTooltips.lua", "Options.lua" }) do
-        local chunk = assert(loadfile(file, "t", env))
-        chunk("HideHotbarTooltips", ns)
+        loadInto(file)("HideHotbarTooltips", ns)
     end
 
     client.env, client.ns = env, ns
