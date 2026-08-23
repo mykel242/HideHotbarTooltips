@@ -2,6 +2,17 @@
 
 All notable changes to this addon are documented here.
 
+## [2.0.1] - 2026-08-23
+
+### Changed
+
+- Finished the 2.0.0 rename in the prose. The README and the source
+  comments still described the addon in terms of "hotbars" — the exact
+  word 2.0.0 renamed away from — and now say which bars they mean.
+
+No functional change: the packaged addon differs from 2.0.0 only in
+comments and README text.
+
 ## [2.0.0] - 2026-08-22
 
 ### Changed
@@ -106,6 +117,7 @@ Two manual steps, both one-time:
 - `/hht` toggles hotbar tooltips on and off; the choice is saved per account
   in `HideHotbarTooltipsDB` and persists across sessions.
 
+[2.0.1]: https://github.com/mykel242/HideBarTooltips/releases/tag/v2.0.1
 [2.0.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v2.0.0
 [1.2.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.2.0
 [1.1.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.1.0
