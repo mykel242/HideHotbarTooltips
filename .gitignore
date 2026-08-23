@@ -6,6 +6,8 @@ __MACOSX/
 # WoW / packaging
 *.bak
 *.zip
+# Build directory created by BigWigsMods/packager
+.release/
 
 # Local Lua toolchain installed by leafo/gh-actions-lua
 .lua/

@@ -1,8 +1,8 @@
 name: Release
 
 # Tagging is the trigger: push a v* tag and this packages the addon and
-# publishes it. The TOC version must match the tag or the run fails, so the
-# two can't silently drift apart.
+# publishes it to CurseForge and to GitHub. The TOC version must match the
+# tag or the run fails, so the two can't silently drift apart.
 on:
   push:
     tags:
@@ -22,15 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The packager builds its changelog from the commits since the
+          # previous tag, so it needs the full history rather than the
+          # shallow clone checkout takes by default.
+          fetch-depth: 0
 
       - name: Check TOC version matches tag
-        id: version
         run: |
           set -euo pipefail
           tag_version="${GITHUB_REF_NAME#v}"
-          # A prerelease tag (v1.1.0-beta1, v1.1.0-rc.2) carries a suffix the
-          # TOC never has, so compare on the base version and remember that
-          # the tag was a prerelease.
+          # A prerelease tag (v1.1.0-beta1) carries a suffix the TOC never
+          # has, so compare on the base version only.
           base_version="${tag_version%%-*}"
           toc_version="$(sed -n 's/^## Version:[[:space:]]*//p' HideBarTooltips.toc | tr -d '\r')"
 
@@ -44,44 +47,15 @@ jobs:
             exit 1
           fi
 
-          if [ "$tag_version" != "$base_version" ]; then
-            echo "prerelease=true" >> "$GITHUB_OUTPUT"
-            echo "TOC version ${toc_version} matches prerelease tag ${GITHUB_REF_NAME}"
-          else
-            echo "prerelease=false" >> "$GITHUB_OUTPUT"
-            echo "TOC version ${toc_version} matches tag ${GITHUB_REF_NAME}"
-          fi
+          echo "TOC version ${toc_version} matches tag ${GITHUB_REF_NAME}"
 
-      - name: Package addon
-        run: |
-          set -euo pipefail
-          # export-ignore rules in .gitattributes drop repo scaffolding and
-          # docs; the prefix gives the folder WoW expects when the zip is
-          # extracted straight into Interface/AddOns/.
-          git archive --format=zip \
-            --prefix=HideBarTooltips/ \
-            -o "HideBarTooltips-${GITHUB_REF_NAME}.zip" \
-            "${GITHUB_REF_NAME}"
-          unzip -l "HideBarTooltips-${GITHUB_REF_NAME}.zip"
-
-      - name: Publish release
+      # Builds the zip from .pkgmeta and uploads it to every service whose
+      # id is in the TOC and whose token is present below. The CurseForge id
+      # is '## X-Curse-Project-ID:'; add '## X-Wago-ID:' and WAGO_API_TOKEN
+      # to publish there too. Game versions come from '## Interface:', which
+      # is why that line has to be current before tagging.
+      - name: Package and publish
+        uses: BigWigsMods/packager@v2
         env:
-          GH_TOKEN: ${{ github.token }}
-          PRERELEASE: ${{ steps.version.outputs.prerelease }}
-        run: |
-          set -euo pipefail
-          asset="HideBarTooltips-${GITHUB_REF_NAME}.zip"
-          # Attach to a release that was drafted by hand if there is one,
-          # otherwise create it.
-          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" "$asset" --clobber
-          else
-            flags=()
-            if [ "$PRERELEASE" = "true" ]; then
-              flags+=(--prerelease)
-            fi
-            gh release create "${GITHUB_REF_NAME}" "$asset" \
-              --title "${GITHUB_REF_NAME}" \
-              --generate-notes \
-              "${flags[@]}"
-          fi
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

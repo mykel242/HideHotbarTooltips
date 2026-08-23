@@ -2,6 +2,22 @@
 
 All notable changes to this addon are documented here.
 
+## [2.0.2] - 2026-08-23
+
+### Added
+
+- Published on CurseForge. Tagged releases now upload there automatically
+  alongside the GitHub release.
+
+### Changed
+
+- The release workflow packages through BigWigsMods/packager rather than
+  `git archive`. That is what makes the CurseForge upload possible: it
+  derives the supported game versions from `## Interface:` instead of
+  needing a version-id table maintained by hand.
+
+No behaviour change in the addon itself.
+
 ## [2.0.1] - 2026-08-23
 
 ### Changed
@@ -117,6 +133,7 @@ Two manual steps, both one-time:
 - `/hht` toggles hotbar tooltips on and off; the choice is saved per account
   in `HideHotbarTooltipsDB` and persists across sessions.
 
+[2.0.2]: https://github.com/mykel242/HideBarTooltips/releases/tag/v2.0.2
 [2.0.1]: https://github.com/mykel242/HideBarTooltips/releases/tag/v2.0.1
 [2.0.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v2.0.0
 [1.2.0]: https://github.com/mykel242/HideBarTooltips/releases/tag/v1.2.0

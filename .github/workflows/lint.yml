@@ -38,6 +38,24 @@ jobs:
       - name: Behaviour tests
         run: lua tests/run.lua
 
+      # Two ignore lists decide what ships: .pkgmeta drives the release zip,
+      # .gitattributes drives `git archive`, which is what deploy-local.sh
+      # installs from. Neither file reads the other, so they are kept in step
+      # by hand -- and if they drift, the folder tested locally stops being
+      # the one players receive. That is silent in both directions, so check.
+      - name: Ignore lists agree
+        run: |
+          set -euo pipefail
+          pkgmeta=$(awk '/^ignore:/{f=1;next} /^[^[:space:]#]/{f=0} f && /^[[:space:]]*-[[:space:]]/{sub(/^[[:space:]]*-[[:space:]]*/,""); sub(/\/+$/,""); print}' .pkgmeta | sort -u)
+          attrs=$(grep -E '^[^#[:space:]]+[[:space:]]+export-ignore' .gitattributes | awk '{sub(/\/+$/,"",$1); print $1}' | sort -u)
+          if [ "$pkgmeta" != "$attrs" ]; then
+            echo "::error::.pkgmeta and .gitattributes disagree about what is excluded."
+            echo "Left = .pkgmeta ignore, right = .gitattributes export-ignore:"
+            diff <(echo "$pkgmeta") <(echo "$attrs") || true
+            exit 1
+          fi
+          echo "both lists exclude the same paths"
+
       # Reads .luacheckrc, which declares the client API the addon may call.
       # An accessing-undefined-variable warning there means a typoed Blizzard
       # function name -- the failure mode that otherwise only shows up as a

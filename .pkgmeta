@@ -1,0 +1,24 @@
+# Build manifest for BigWigsMods/packager, which builds and uploads the
+# release. The packager does not read .gitattributes, so the ignore list
+# below is what decides the contents of the published zip.
+#
+# IMPORTANT: this list and the export-ignore rules in .gitattributes must
+# stay in step. .gitattributes still governs `git archive`, which is what
+# scripts/deploy-local.sh installs from -- so if the two drift, what you
+# test locally stops being what players receive. Add a new dev file to both.
+
+package-as: HideBarTooltips
+
+ignore:
+  # Repo scaffolding
+  - .github
+  - .gitattributes
+  - .gitignore
+  - .luacheckrc
+  - .pkgmeta
+  # Docs and art sources -- committed, never shipped
+  - docs
+  - art
+  - scripts
+  - tests
+  - CHANGELOG.md

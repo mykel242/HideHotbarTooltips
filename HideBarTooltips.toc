@@ -2,9 +2,10 @@
 ## Title: Hide Bar Tooltips
 ## Notes: Suppresses tooltips on action, pet and stance bar buttons only. Bag, character, spellbook, and quest tooltips are left untouched.
 ## Author: Mykel
-## Version: 2.0.1
+## Version: 2.0.2
 ## X-License: MIT
 ## X-Website: https://github.com/mykel242/HideBarTooltips
+## X-Curse-Project-ID: 1665159
 ## IconTexture: Interface\AddOns\HideBarTooltips\Media\icon.png
 ## Category: Action Bars
 ## SavedVariables: HideBarTooltipsDB

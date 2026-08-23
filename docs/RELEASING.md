@@ -1,8 +1,9 @@
 # Releasing
 
 Releases are built by `.github/workflows/release.yml`, which runs on any
-pushed tag matching `v*`. There is no manual packaging step — do not build
-and upload a zip by hand.
+pushed tag matching `v*`. It packages the addon and publishes it to both
+CurseForge and GitHub. There is no manual packaging step — do not build and
+upload a zip by hand.
 
 ## Testing locally first
 
@@ -121,33 +122,51 @@ The tag and the TOC must agree, or the run fails before anything is
 published. The tag's leading `v` is stripped, and any prerelease suffix
 after the first `-` is ignored for the comparison:
 
-| Tag             | TOC `## Version:` | Result                      |
-| --------------- | ----------------- | --------------------------- |
-| `v1.0.1`        | `1.0.1`           | passes, normal release      |
-| `v1.0.1-beta1`  | `1.0.1`           | passes, marked prerelease   |
-| `v1.0.1-rc.2`   | `1.0.1`           | passes, marked prerelease   |
-| `v1.1.0`        | `1.0.1`           | **fails** — bump TOC first  |
-| `v1.1.0-beta1`  | `1.0.1`           | **fails** — base must match |
+| Tag             | TOC `## Version:` | Result                       |
+| --------------- | ----------------- | ---------------------------- |
+| `v1.0.1`        | `1.0.1`           | passes, normal release       |
+| `v1.0.1-beta1`  | `1.0.1`           | passes, marked beta          |
+| `v1.0.1-alpha2` | `1.0.1`           | passes, marked alpha         |
+| `v1.1.0`        | `1.0.1`           | **fails** — bump TOC first   |
+| `v1.1.0-beta1`  | `1.0.1`           | **fails** — base must match  |
 
-A suffixed tag is published as a GitHub prerelease automatically. The TOC
-never carries the suffix.
+The TOC never carries the suffix.
+
+**Release type comes from the tag containing the literal word `alpha` or
+`beta`, and nothing else counts.** The packager decides this by substring
+match, so `-rc.2` and `-pre` produce a *full* release on both CurseForge and
+GitHub, not a prerelease. This differs from the hand-rolled workflow that
+preceded it, which treated any suffix as a prerelease. Use `-beta1` when you
+mean a prerelease.
 
 ## What ends up in the zip
 
-The zip is produced by `git archive`, so it contains committed files only,
-minus anything marked `export-ignore` in `.gitattributes`. It unpacks to a
-single `HideBarTooltips/` folder that drops straight into
-`Interface/AddOns/`.
+The release zip is built by the packager from the `ignore` list in
+`.pkgmeta`. It unpacks to a single `HideBarTooltips/` folder that drops
+straight into `Interface/AddOns/`.
 
 Currently shipped: `HideBarTooltips.lua`, `Locales.lua`, `Options.lua`,
 `HideBarTooltips.toc`, `Media/icon.png`, `README.md`, `LICENSE`.
 
 Excluded: `.github/`, `docs/`, `art/`, `scripts/`, `tests/`,
-`CHANGELOG.md`, `.gitignore`, `.gitattributes`, `.luacheckrc`.
+`CHANGELOG.md`, `.gitignore`, `.gitattributes`, `.luacheckrc`, `.pkgmeta`.
 
-**To add a doc or dev file that should be committed but not shipped, add it
-to the export-ignore list in `.gitattributes`.** Nothing else needs to
-change. Verify locally before tagging:
+### Two ignore lists, kept in step by hand
+
+There are two, and they are not the same mechanism:
+
+| File | Governs | Used by |
+| --- | --- | --- |
+| `.pkgmeta` `ignore:` | the published zip | the release workflow |
+| `.gitattributes` `export-ignore` | `git archive` | `scripts/deploy-local.sh` |
+
+The packager does not read `.gitattributes`, and `git archive` does not read
+`.pkgmeta`. **Adding a dev file that should be committed but not shipped
+means adding it to both.** If they drift, the folder you test locally stops
+being the one players receive — which is the exact failure `deploy-local.sh`
+exists to prevent. Nothing checks this automatically yet.
+
+Verify what the local build produces before tagging:
 
 ```sh
 git archive --format=zip --prefix=HideBarTooltips/ -o /tmp/check.zip HEAD
@@ -169,7 +188,29 @@ Bump it when a patch ships, or the client flags the addon out of date.
 
 ## Notes on the release body
 
-The workflow passes `--generate-notes`, so GitHub writes the body from
-commits since the last tag. To publish curated notes instead, create the
-release as a draft *before* pushing the tag — the workflow detects an
-existing release and only uploads the asset to it, leaving the body alone.
+The packager writes the changelog itself, from the commit messages since the
+previous tag, and uses it for both the GitHub release body and the
+CurseForge file changelog. Commit messages are therefore player-facing at
+release time — worth a thought when writing them.
+
+To publish curated notes instead, set `manual-changelog` in `.pkgmeta` to a
+file in the repo and the packager will use that verbatim.
+
+## Where releases are published
+
+| Destination | Routed by | Needs |
+| --- | --- | --- |
+| CurseForge | `## X-Curse-Project-ID:` in the TOC | `CF_API_TOKEN` repo secret |
+| GitHub release | always | the built-in `GITHUB_TOKEN` |
+
+An upload happens only when both halves are present. Drop the TOC id or the
+secret and that destination is silently skipped rather than failing the run,
+so check the workflow log the first time.
+
+**Game versions are read from `## Interface:`.** CurseForge rejects a file
+with no valid game version, so a stale interface line is a release-time
+failure, not just an in-game "out of date" flag.
+
+To add Wago later: register the project, put `## X-Wago-ID:` in the TOC, add
+`WAGO_API_TOKEN` to the repo secrets, and add that variable to the `env:`
+block in `release.yml`. No other change is needed.
