@@ -188,24 +188,36 @@ Bump it when a patch ships, or the client flags the addon out of date.
 
 ## Notes on the release body
 
-The packager writes the changelog itself, from the commit messages since the
-previous tag, and uses it for both the GitHub release body and the
-CurseForge file changelog. Commit messages are therefore player-facing at
-release time — worth a thought when writing them.
+`.pkgmeta` sets `manual-changelog: CHANGELOG.md`, so the release body and
+the CurseForge file changelog both come from the curated changelog rather
+than from raw commit messages.
 
-To publish curated notes instead, set `manual-changelog` in `.pkgmeta` to a
-file in the repo and the packager will use that verbatim.
+That setting is doing two jobs. Without it the packager generates a
+changelog from commits **and adds it to the zip**, which ships players a
+file full of internal commit prose and — worse — puts a file in the package
+that `git archive` never produces, so `deploy-local.sh` would stop
+installing what players receive. With it, and with `CHANGELOG.md` in the
+ignore list, the changelog is read from the checkout instead of copied into
+the package, and nothing extra ships.
+
+Note that the *whole* file is sent as the release body, not just the newest
+entry.
 
 ## Where releases are published
 
 | Destination | Routed by | Needs |
 | --- | --- | --- |
-| CurseForge | `## X-Curse-Project-ID:` in the TOC | `CF_API_TOKEN` repo secret |
+| CurseForge | `## X-Curse-Project-ID:` in the TOC | `CF_API_KEY` env, from the `CF_API_TOKEN` secret |
 | GitHub release | always | the built-in `GITHUB_TOKEN` |
 
 An upload happens only when both halves are present. Drop the TOC id or the
-secret and that destination is silently skipped rather than failing the run,
-so check the workflow log the first time.
+token and that destination is **silently skipped** — the run still reports
+success. Confirm by the log line: `CurseForge ID: <id> [token set]`. Without
+the `[token set]` suffix, nothing was uploaded.
+
+The env var name is a trap. `release.sh` at the `v2` tag reads `CF_API_KEY`;
+only master added a `CF_API_TOKEN` fallback. `release.yml` sets both from the
+one secret so it works either way.
 
 **Game versions are read from `## Interface:`.** CurseForge rejects a file
 with no valid game version, so a stale interface line is a release-time

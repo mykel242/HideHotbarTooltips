@@ -9,6 +9,15 @@
 
 package-as: HideBarTooltips
 
+# Without this the packager generates its own CHANGELOG.md from commit
+# messages AND ships it, which puts a file in the zip that `git archive`
+# never produces -- breaking the parity deploy-local.sh depends on, and
+# handing players internal commit prose. Naming the real changelog here
+# means it is used for the release notes and the CurseForge changelog
+# instead, and because CHANGELOG.md is ignored below it is read from the
+# checkout rather than copied into the package. Nothing extra ships.
+manual-changelog: CHANGELOG.md
+
 ignore:
   # Repo scaffolding
   - .github
