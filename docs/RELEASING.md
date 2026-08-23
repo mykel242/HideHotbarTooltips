@@ -6,8 +6,9 @@ and upload a zip by hand.
 
 ## Testing locally first
 
-Nothing here validates behaviour — CI only proves the Lua parses and that
-the addon calls no client function it hasn't declared. Load it in the client
+CI runs the behaviour suite, but only against stubs — it proves the logic on
+top of the client API, never that the stubbed API matches the real one. That
+gap is exactly where an addon breaks on a patch day, so load it in the client
 before tagging.
 
 ```sh
@@ -44,6 +45,40 @@ one of those first.
 If the client flags the addon out of date, either `## Interface:` needs the
 bump described at the end of this document, or tick **Load out of date
 AddOns** in the character-select AddOns dialog to test anyway.
+
+### What to check in game
+
+CI proves the state machine against stubs. The client is the only thing that
+proves the stubs match Blizzard, so this list deliberately walks the seams
+between the addon and the API rather than re-testing logic `tests/run.lua`
+already covers.
+
+- **Other tooltips still work.** Hover a bag item, a piece of equipped gear,
+  a spellbook entry, a quest in the tracker and a unit frame. Every one must
+  still show its tooltip. This is the addon's entire design claim — that
+  hooking three specific methods cannot touch anything else — and no unit
+  test can check it, because the stub only implements the three.
+- **Each bar.** Action, pet (bring a pet) and stance (bring a class with
+  forms). `SetShapeshift` is the likeliest of the three to be renamed or
+  retired by a patch, and a bar nobody tested would fail silently.
+- **Auto mode across a combat transition.** Hover a button out of combat,
+  pull something without moving the mouse — the tooltip should vanish — then
+  let combat drop while still hovering, and it should come back on its own.
+  That path leans on `GameTooltip_SetDefaultAnchor` and `IsMouseOver`
+  behaving as stubbed.
+- **The settings panel.** `/hbt config`, then change the dropdown and each
+  checkbox. This is what confirms the `Settings.RegisterAddOnSetting`
+  signature still matches; it is the most patch-fragile call in the addon,
+  and a mismatch throws on load rather than degrading.
+- **The addon compartment.** Left-click cycles, right-click opens settings,
+  hovering reports state. Confirms the argument shapes `buttonName()` and
+  `anchorFrame()` sniff for are still among what the client passes.
+- **`/reload`, then re-check.** Proves the settings actually persisted rather
+  than only living in the runtime copies.
+
+Worth running against real saved data at least once per release, since
+`deploy-local.sh` leaves `WTF/` alone: an upgrade path that works on a fresh
+install can still fail on a profile written by an older version.
 
 ## Cutting a release
 
