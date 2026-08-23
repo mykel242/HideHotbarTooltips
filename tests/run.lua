@@ -57,7 +57,7 @@ local function newClient(savedVariables, withSettings)
     function tooltip:SetShapeshift(id) self.shown = true; self.content = { "stance", id } end
     client.tooltip = tooltip
 
-    -- A hotbar button. IsObjectType is what the compartment helper sniffs for.
+    -- A bar button. IsObjectType is what the compartment helper sniffs for.
     function client.button(id)
         return {
             action = id,
@@ -173,6 +173,18 @@ local function newClient(savedVariables, withSettings)
         tooltip:SetOwner(client.button(id))
         tooltip[method](tooltip, id)
     end
+    -- The cursor leaving a button: the client hides the tooltip itself, and
+    -- that OnHide is the only signal the addon gets that the tooltip it was
+    -- tracking is no longer on screen.
+    client.unhover = function() tooltip:Hide() end
+    -- A tooltip that was never ours -- a bag slot, a unit frame. Those fill
+    -- through methods the addon does not hook, so all it ever sees is the
+    -- owner change and the OnHide in between.
+    client.hoverBag = function()
+        tooltip:Hide()
+        tooltip:SetOwner({ IsMouseOver = function() return true end })
+        tooltip:Show()
+    end
     client.enterCombat = function() client.combat = true; client.fire("PLAYER_REGEN_DISABLED") end
     client.leaveCombat = function() client.combat = false; client.fire("PLAYER_REGEN_ENABLED") end
     return client
@@ -250,6 +262,38 @@ scenario("no restore once the cursor has moved", { mode = "auto" }, false, funct
     eq(c.tooltip:IsShown(), false, "stays hidden when the mouse left")
 end)
 
+-- The OnHide hook is what keeps `tracked` from outliving the tooltip it
+-- describes. Both scenarios below fail loudly without it, in opposite
+-- directions: one hides a tooltip that was never ours, the other resurrects
+-- one on a button the cursor has already left.
+
+scenario("a tooltip taken over by a bag is left alone", { mode = "auto" }, false, function(c)
+    -- Out of combat auto mode hides nothing, so this tooltip is one the addon
+    -- only watched -- it is tracked with hidden = false.
+    c.hover("action", 4)
+    eq(c.tooltip:IsShown(), true, "action tooltip up out of combat")
+
+    c.hoverBag()
+    eq(c.tooltip:IsShown(), true, "bag tooltip up")
+
+    -- Combat starting must not reach back and hide it: the tooltip on screen
+    -- is no longer the one that was tracked.
+    c.enterCombat()
+    eq(c.tooltip:IsShown(), true, "bag tooltip survives the pull")
+end)
+
+scenario("a button the cursor left is not rebuilt", { mode = "auto" }, false, function(c)
+    c.hover("stance", 6)
+    c.unhover()
+    eq(c.tooltip:IsShown(), false, "tooltip gone with the cursor")
+
+    -- The stubbed button still reports IsMouseOver, so only a cleared
+    -- `tracked` stops the combat-ended path from rebuilding it.
+    c.enterCombat()
+    c.leaveCombat()
+    eq(c.tooltip:IsShown(), false, "nothing rebuilt for a button we left")
+end)
+
 scenario("per-bar coverage is independent", nil, false, function(c)
     c.ns.SetCovered("pet", false)
     c.hover("pet", 1)
@@ -257,6 +301,19 @@ scenario("per-bar coverage is independent", nil, false, function(c)
     c.hover("action", 1)
     eq(c.tooltip:IsShown(), false, "action bars still covered")
     eq(c.env.HideBarTooltipsDB.bars.pet, false, "persisted")
+end)
+
+scenario("no bars selected hides nothing", nil, false, function(c)
+    for _, bar in ipairs({ "action", "pet", "stance" }) do
+        c.ns.SetCovered(bar, false)
+    end
+    for _, bar in ipairs({ "action", "pet", "stance" }) do
+        c.hover(bar, 1)
+        eq(c.tooltip:IsShown(), true, bar .. " tooltip left alone")
+    end
+    c.slash("status")
+    check(c.printed[#c.printed]:find("no bars are selected", 1, true),
+        "status reports that nothing is covered")
 end)
 
 scenario("slash commands", nil, false, function(c)
