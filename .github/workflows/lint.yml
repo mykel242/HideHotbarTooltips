@@ -13,7 +13,7 @@ jobs:
   lua:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # WoW runs Lua 5.1. luacheck parses a superset of 5.1 through 5.4, so
       # this is the step that actually rejects syntax the client would choke
